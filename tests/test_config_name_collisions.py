@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-import reachy_mini_conversation_app.config as config_mod
+import reachy_hermes_body.config as config_mod
 
 
 def test_config_raises_on_external_profile_name_collision(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -61,11 +61,11 @@ def test_config_raises_when_selected_external_profile_is_missing(
         config_mod.Config()
 
 
-def test_backend_provider_defaults_to_hf_when_unset() -> None:
-    """Non-Gemini models should default to the Hugging Face backend."""
-    assert config_mod._normalize_backend_provider(None, None) == config_mod.HF_BACKEND
-    assert config_mod._normalize_backend_provider("", None) == config_mod.HF_BACKEND
-    assert config_mod._normalize_backend_provider(None, "gpt-realtime-2") == config_mod.HF_BACKEND
+def test_backend_provider_defaults_to_hermes_when_unset() -> None:
+    """Reachy Hermes Body should default to the Hermes backend."""
+    assert config_mod._normalize_backend_provider(None, None) == config_mod.HERMES_BACKEND
+    assert config_mod._normalize_backend_provider("", None) == config_mod.HERMES_BACKEND
+    assert config_mod._normalize_backend_provider(None, "gpt-realtime-2") == config_mod.HERMES_BACKEND
     assert config_mod._normalize_backend_provider(None, "gemini-3.1-flash-live-preview") == config_mod.GEMINI_BACKEND
 
 
@@ -79,6 +79,12 @@ def test_huggingface_backend_does_not_resolve_model_name() -> None:
     """Hugging Face should rely on the server's model selection."""
     assert config_mod._resolve_model_name(config_mod.HF_BACKEND, None) == ""
     assert config_mod._resolve_model_name(config_mod.HF_BACKEND, "gpt-realtime-2") == ""
+
+
+def test_hermes_backend_resolves_hermes_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Hermes should use HERMES_MODEL instead of provider realtime defaults."""
+    monkeypatch.setenv("HERMES_MODEL", "reachy-mini-test")
+    assert config_mod._resolve_model_name(config_mod.HERMES_BACKEND, None) == "reachy-mini-test"
 
 
 def test_hf_default_session_url_uses_stable_space_proxy() -> None:

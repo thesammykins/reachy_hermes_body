@@ -3,10 +3,10 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "reachy_mini_conversation_app"
+name = "reachy_hermes_body"
 version = "0.6.2"
 authors = [{ name = "Pollen Robotics", email = "contact@pollen-robotics.com" }]
-description = ""
+description = "Hermes-backed perpetual body app for Reachy Mini"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -72,7 +72,7 @@ dev = [
 ]
 
 [project.scripts]
-reachy-mini-conversation-app = "reachy_mini_conversation_app.main:main"
+reachy-hermes-body = "reachy_hermes_body.main:main"
 
 [tool.uv]
 dependency-metadata = [
@@ -82,7 +82,7 @@ dependency-metadata = [
 ]
 
 [project.entry-points."reachy_mini_apps"]
-reachy_mini_conversation_app = "reachy_mini_conversation_app.main:ReachyMiniConversationApp"
+reachy_hermes_body = "reachy_hermes_body.main:ReachyHermesBody"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
@@ -92,7 +92,7 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-reachy_mini_conversation_app = [
+reachy_hermes_body = [
   "images/*",
   "static/*",
   ".env.example",
@@ -129,7 +129,7 @@ ignore = [
 length-sort = true
 lines-after-imports = 2
 no-lines-before = ["standard-library", "local-folder"]
-known-local-folder = ["reachy_mini_conversation_app"]
+known-local-folder = ["reachy_hermes_body"]
 known-first-party = ["reachy_mini", "reachy_mini_dances_library", "reachy_mini_toolbox"]
 split-on-trailing-comma = true
 
